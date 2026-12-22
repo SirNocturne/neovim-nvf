@@ -56,7 +56,6 @@
       setupOpts.options.theme = "tokyonight";
     };
 
-    tabline.nvimBufferline.enable = true;
     binds.whichKey.enable = true;
     notify.nvim-notify.enable = true;
     ui.noice = {
@@ -126,6 +125,12 @@
         lsp.enable = false;
         format.enable = false;
       };
+      qml = {
+        enable = true;
+        lsp.enable = true;
+        format.enable = true;
+        treesitter.enable = true;
+      };
       python.enable = true;
       rust.enable = true;
       lua.enable = true;
@@ -136,6 +141,7 @@
     formatter.conform-nvim = {
       enable = true;
       presets.prettier.enable = lib.mkForce false;
+      presets.qmlformat.enable = true;
       setupOpts = {
         formatters_by_ft = {
           yaml = [ "yamlfmt" ];
