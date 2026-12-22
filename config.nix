@@ -20,6 +20,16 @@
       maplocalleader = "\\";
     };
 
+    keymaps = [
+      {
+        key = "<leader>e";
+        mode = "n";
+        silent = true;
+        action = "<cmd>Neotree toggle<CR>";
+        desc = "Toggle File Explorer";
+      }
+    ];
+
     options = {
       number = true;
       relativenumber = true;
