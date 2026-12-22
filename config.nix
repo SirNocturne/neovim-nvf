@@ -36,6 +36,7 @@
       shiftwidth = 2;
       tabstop = 2;
       expandtab = true;
+      autoindent = true;
       smartindent = true;
       wrap = false;
       ignorecase = true;
@@ -173,6 +174,41 @@
         };
       };
     };
+
+    augroups = [
+      {
+        name = "QmlIndent";
+        clear = true;
+      }
+    ];
+
+    autocmds = [
+      {
+        event = [ "FileType" ];
+        pattern = [
+          "qml"
+          "qmljs"
+        ];
+        group = "QmlIndent";
+        callback = lib.generators.mkLuaInline ''
+          function()
+            vim.bo.indentexpr = ""
+            vim.bo.smartindent = false
+            vim.bo.cindent = true
+
+            -- Prevent "property: value" from being treated as a C label (which snaps to column 0)
+            vim.bo.cinkeys = "0{,0},0),0],!^F,o,O,e"
+            vim.bo.cinoptions = "L0"
+
+            -- Match qmlformat's default 4-space indentation
+            vim.bo.expandtab = true
+            vim.bo.shiftwidth = 4
+            vim.bo.tabstop = 4
+            vim.bo.softtabstop = 4
+          end
+        '';
+      }
+    ];
 
   };
 }
