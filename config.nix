@@ -69,15 +69,19 @@
 
     binds.whichKey.enable = true;
     notify.nvim-notify.enable = true;
-    ui.noice = {
-      enable = true;
-      setupOpts = {
-        lsp = {
-          signature.enabled = true;
+    ui = {
+      colorizer = {
+        enable = true;
+      };
+      noice = {
+        enable = true;
+        setupOpts = {
+          lsp = {
+            signature.enabled = true;
+          };
         };
       };
     };
-
     visuals = {
       nvim-web-devicons.enable = true;
       indent-blankline.enable = true;
